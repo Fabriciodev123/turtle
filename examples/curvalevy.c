@@ -2,10 +2,8 @@
 #include "../turtlec.h"
 
 void levy(Turtle *turtle, float length, int depth);
-
 int main(void){
    TurtleApp *app = turtleAppCreate(1000, 1000, "Curva de Levy");
-
    if(app == NULL)
      return 1;
 
@@ -13,7 +11,6 @@ int main(void){
    turtlePenUp(turtle);
    turtleGoTo(turtle, 300.0f, 300.0f);
    turtlePenDown(turtle);
-   turtleSetColor(turtle, 0, 200, 255);
    turtleSetSpeed(turtle, 3.0f);
    levy(turtle, 400.0f, 10);
    turtleAppRun(app);
@@ -22,8 +19,19 @@ int main(void){
 }
 
 void levy(Turtle *turtle, float length, int depth) {
+   static int paso = 0;
    if(depth == 0) {
+       if (paso % 4 == 0) {
+           turtleSetColor(turtle, 0, 255, 0);      
+       } else if (paso % 4 == 1) {
+           turtleSetColor(turtle, 255, 0, 0);      
+       } else if (paso % 4 == 2) {
+           turtleSetColor(turtle, 0, 0, 255);     
+       } else if (paso % 4 == 3) {
+           turtleSetColor(turtle, 255, 255, 255);  
+       }
        turtleForward(turtle, length);
+       paso++; 
        return;
    }
    turtleLeft(turtle, 45);
